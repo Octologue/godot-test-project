@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PoisonEffect" format=3 uid="uid://dd24t3ouvsesy"]
+
+[ext_resource type="Script" uid="uid://c1t8bt307yc8e" path="res://battle_system/effects/poison_effect.gd" id="1_i8m8m"]
+
+[resource]
+script = ExtResource("1_i8m8m")
+amount = 10
+count = 5
+frequency = 3
+title = "weak_poison"
+metadata/_custom_type_script = "uid://c1t8bt307yc8e"

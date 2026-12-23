@@ -1,7 +1,11 @@
-class_name ActionResolver
+class_name ActionManager
 extends Node
 
+@export var effect_manager : EffectManager
 var action_result : BattleActionResult
+
+
+#region CREATE ACTION RESULT
 
 func create_action_result(actor:Character, move: Move, targets: Array[Character]):
 	action_result = BattleActionResult.new()
@@ -21,18 +25,6 @@ func create_action_result(actor:Character, move: Move, targets: Array[Character]
 		action_result.targets.append(target_result)
 	
 	return action_result
-
-func resolve_action(action : BattleActionResult):
-	for target_result in action.targets:
-		if target_result.missed :
-			continue
-		var target = target_result.target
-		target.hp -= target_result.damage
-		if target.hp <= 0:
-			BattleEvent.character_died.emit(target)
-		if target_result.effects.size()>0:
-			target.effects.append_array(target_result.effects)
-		
 
 func is_sp_enough(actor:Character,move:Move):
 	if move.sp_cost >= actor.sp:
@@ -109,5 +101,24 @@ func heal_character(target_result:BattleTarget,move:HealMove):
 	var heal_amount = max(move.amount , target_result.target.HP)
 	target_result.damage = -heal_amount
 
-func status_character(target_result:BattleTarget,move:HealMove):
+func status_character(target_result:BattleTarget,move:StatusMove):
 	target_result.effects = move.effects
+
+#endregion
+
+func resolve_action(action : BattleActionResult):
+	
+	for t_result in action.targets:
+		
+		if t_result.missed :
+			print("missed")
+			continue
+			
+		if t_result.damage < 0:
+			t_result.target.damage(t_result.damage)
+		else:
+			t_result.target.heal(t_result.damage)
+		
+		if t_result.effects.is_empty()==false:
+			for effect in t_result.effects:
+				effect_manager.inflict_effect(t_result.target,effect,t_result,action)

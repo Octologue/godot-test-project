@@ -1,4 +1,4 @@
-class_name BattleController
+class_name Battle
 extends Node
 
 enum BattleState {
@@ -11,12 +11,14 @@ enum BattleState {
 }
 
 @export var timeline : TimelineManager
-@export var action_resolver : ActionResolver
+@export var action_manager : ActionManager
 @export var enemy_ai : EnemyAI
 @export var ui : UIManager
 @export var visuals : VisualsManager
+@export var presentation : PresentationManager
 @export var performance : PerformancesManager
 @export var battle_log : BattleLogManager
+@export var effect_manager : EffectManager
 
 
 var player_data : PlayerBattleData = load("res://battle_system/resources/player_battle_data.tres")
@@ -81,6 +83,9 @@ func next_turn():
 	current_move = null
 	targets.clear()
 	
+	for character in ally_list+enemy_list:
+		effect_manager.tick_effects(character)
+	
 	if actor in ally_list:
 		change_battle_state(BattleState.PLAYER_TURN)
 	else:
@@ -126,14 +131,16 @@ func enemy_turn():
 		change_battle_state(BattleState.ACTION)
 
 func action():
-	#var action_result : BattleActionResult = action_resolver.resolve_action(actor,current_move,targets)
-	
+	var action_result : BattleActionResult = action_manager.create_action_result(actor,current_move,targets)
+	action_manager.resolve_action(action_result)
 	timeline.on_move_used(actor,current_move)
-
-	await action_result_presentation()
-	await get_tree().create_timer(1).timeout
+	
+	await action_result_presentation(action_result)
 	
 	change_battle_state(BattleState.NEXT_TURN)
 	
-func action_result_presentation():
-	ui.refresh_timeline_ui(timeline.battle_timeline)
+func action_result_presentation(action : BattleActionResult):
+	await presentation.play_action_sequence(action)
+	
+	
+	

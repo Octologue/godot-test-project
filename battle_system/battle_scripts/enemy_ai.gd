@@ -2,7 +2,7 @@ class_name EnemyAI
 extends Node
 
 var scores : Array[Dictionary]
-@export var action_resolver : ActionResolver
+@export var action_manager : ActionManager
 
 func find_move_and_targets(actor : Character,enemy_list:Array[Character] ,player_list:Array[Character]):
 	scores.clear()
@@ -60,7 +60,7 @@ func compute_all_scores(actor : Character,enemy_list:Array[Character] ,player_li
 				pass
 
 func compute_score(actor:Character,move:Move,targets:Array[Character]):
-	var battle_action = action_resolver.create_action_result(actor,move,targets)
+	var battle_action = action_manager.create_action_result(actor,move,targets)
 	var total_score := []
 	for target in battle_action.targets:
 		if move is AttackMove:
@@ -88,12 +88,12 @@ func compute_attack_score(actor:Character,move:Move,target:BattleTarget,battle_a
 			+ boosted_score(actor)
 	return score
 
-func compute_heal_score(move:Move,target:Character,battle_action:BattleActionResult):
+func compute_heal_score(move:Move,target:BattleTarget,battle_action:BattleActionResult):
 	var score : int = sp_cost_score(battle_action.enough_sp)\
 			+ heal_score(move,target)
 	return score
 
-func compute_status_score(move:Move,target:Character,battle_action:BattleActionResult):
+func compute_status_score(move:Move,target:BattleTarget,battle_action:BattleActionResult):
 	var score : int = sp_cost_score(battle_action.enough_sp)\
 			+ effect_score(target,move)
 	return score
@@ -121,8 +121,9 @@ func stab_score(stab:bool):
 
 func effect_score(target,move):
 	for e in target.effects:
-		if e.title == move.effect.title:
-			return -10 
+		for ee in move.effects:
+			if e.title == ee.title:
+				return -10 
 	return 50
 
 func kill_score(target:BattleTarget):
@@ -159,6 +160,7 @@ func heal_score(move,target):
 			return 40
 
 func print_scores(actor,move):
+	return
 	print("SCORES ",actor.title)
 	for s in scores: 
 		var target_names := []

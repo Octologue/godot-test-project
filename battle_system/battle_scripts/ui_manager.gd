@@ -14,7 +14,7 @@ func _ready() -> void:
 
 func player_ui_init(player):
 	pass
-
+		
 func enemy_ui_init(enemy):
 	pass
 
@@ -45,6 +45,12 @@ func refresh_enemy_selection(enemy_list):
 		var new_button = character_button.instantiate()
 		new_button.character = enemy
 		enemy_selection.add_child(new_button)
+
+func update_bars():
+	pass
+
+func update_status_icon():
+	pass
 
 func show_move_selection(actor:Character):
 	refresh_move_selection(actor)

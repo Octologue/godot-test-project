@@ -19,7 +19,7 @@ func initiate_battle_encounter(battle_data):
 	battle_scene = battle_scene_data.instantiate()
 	self.add_child(battle_scene)
 	battle_scene.process_mode = Node.PROCESS_MODE_PAUSABLE
-	battle_scene.find_child("BattleController").initialize_battle_encounter(battle_data)
+	battle_scene.find_child("Battle").initialize_battle_encounter(battle_data)
 	in_battle = true
 	camera_ow.enabled = false
 

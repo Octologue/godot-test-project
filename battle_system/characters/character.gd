@@ -48,7 +48,7 @@ var alive : bool = true
 func initialize():
 	pass
 
-func receive_damage(amount):
+func damage(amount):
 	hp -= amount
 	if hp <= 0:
 		die()
@@ -62,5 +62,21 @@ func die():
 	alive = false
 	BattleEvent.character_died.emit(self)
 
-func add_effect(effect):
-	effects.append(effect)
+func add_effect(effect,sender):
+	var new_effect = effect.duplicate(true)
+	new_effect.sender = sender
+	var new := true
+	for e in effects:
+		if e.title == effect.title:
+			if effect.cumulable:
+				e.count += effect.count
+			new = false
+			break
+	if new == true:
+		new_effect.owner = self
+		effects.append(new_effect)
+
+func remove_effect(effect):
+	effects.erase(effect)
+	if effect is StatChangeEffect:
+		pass

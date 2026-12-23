@@ -52,7 +52,6 @@ func refresh_status():
 	for child in $Status.get_children():
 		child.queue_free()
 	for p in player_data.player_list:
-		p.init()
 		var ui = status_ui.instantiate()
 		$Status.add_child(ui)
 		ui.find_child("Title").text = p.title
@@ -72,7 +71,7 @@ func refresh_status():
 		ui.find_child("RATK").text = "RATK : " + str(p.RATK)
 		ui.find_child("MDEF").text = "MDEF : " + str(p.MDEF)
 		ui.find_child("RDEF").text = "RDEF : " + str(p.RDEF)
-		ui.find_child("SPE").text = "SPE : " + str(p.SPE)
+		ui.find_child("SPE").text = "AGI : " + str(p.AGI)
 
 #debug -------------------------------------------------------------------------
 
