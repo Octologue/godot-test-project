@@ -9,8 +9,8 @@
 [ext_resource type="Script" uid="uid://bfuseh71v2jut" path="res://battle_system/battle_scripts/performances_manager.gd" id="6_kuufh"]
 [ext_resource type="PackedScene" uid="uid://3m3ert4uv4cc" path="res://battle_system/UI/timeline_panel.tscn" id="6_sylpa"]
 [ext_resource type="Script" uid="uid://dsbkobtcfxm7x" path="res://battle_system/battle_scripts/battle_log_manager.gd" id="8_84jg4"]
-[ext_resource type="Script" uid="uid://7atxtfcayy1g" path="res://battle_system/presentation_manager.gd" id="9_1i16d"]
-[ext_resource type="Script" uid="uid://dkrw8bgaqdd66" path="res://battle_system/effect_manager.gd" id="10_2areh"]
+[ext_resource type="Script" uid="uid://7atxtfcayy1g" path="res://battle_system/battle_scripts/presentation_manager.gd" id="9_1i16d"]
+[ext_resource type="Script" uid="uid://dkrw8bgaqdd66" path="res://battle_system/battle_scripts/effect_manager.gd" id="10_2areh"]
 
 [node name="BattleScene" type="Node2D" unique_id=85094970]
 
@@ -124,3 +124,17 @@ offset_top = 91.0
 offset_right = 29.0
 offset_bottom = 213.0
 grow_horizontal = 2
+
+[node name="AllyStatus" type="VBoxContainer" parent="CanvasLayer" unique_id=65425819]
+offset_right = 101.0
+offset_bottom = 271.0
+theme_override_constants/separation = 67
+
+[node name="EnemyStatus" type="VBoxContainer" parent="CanvasLayer" unique_id=194757071]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -101.0
+offset_bottom = 271.0
+grow_horizontal = 0
+theme_override_constants/separation = 67

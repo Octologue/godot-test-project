@@ -105,7 +105,6 @@ func sp_cost_score(is_enough:bool):
 		return -INF
 
 func super_effective_score(target:BattleTarget):
-	print(target.weakness)
 	if target.weakness == target.Weakness.NEUTRAL:
 		return 0
 	elif target.weakness == target.Weakness.WEAK:
@@ -120,9 +119,9 @@ func stab_score(stab:bool):
 		return 0
 
 func effect_score(target,move):
-	for e in target.effects:
-		for ee in move.effects:
-			if e.title == ee.title:
+	for effect in target.effects:
+		for move_effect in move.effects:
+			if effect.title == move_effect.effect.title:
 				return -10 
 	return 50
 

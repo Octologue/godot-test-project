@@ -41,19 +41,18 @@ func move_compute(target_result:BattleTarget,actor:Character,move:Move):
 		elif move is HealMove:
 			heal_character(target_result,move)
 		elif move is StatusMove:
-			status_character(target_result,move)
+			proc_character(target_result,move)
 	else:
 		target_result.missed = true
 
 func attack_character(target_result:BattleTarget,actor:Character,move:AttackMove):
 
 	target_result.damage = damage_compute(target_result,actor,move)
-	
+	for move_effect in move.effects:
+		if randf() <= move_effect.proc :
+			target_result.effects.append(move_effect.effect)
 	if target_result.damage > target_result.target.hp:
 		target_result.kill = true
-
-	if randf()<= move.proc:
-		target_result.effects = move.effects
 	
 func damage_compute(target_result:BattleTarget,actor:Character,move:AttackMove):
 	var damage := 0
@@ -101,8 +100,10 @@ func heal_character(target_result:BattleTarget,move:HealMove):
 	var heal_amount = max(move.amount , target_result.target.HP)
 	target_result.damage = -heal_amount
 
-func status_character(target_result:BattleTarget,move:StatusMove):
-	target_result.effects = move.effects
+func proc_character(target_result:BattleTarget,move:StatusMove):
+	for move_effect in move.effects:
+		if randf() <= move_effect.proc :
+			target_result.effects.append(move_effect.effect)
 
 #endregion
 
@@ -112,13 +113,17 @@ func resolve_action(action : BattleActionResult):
 		
 		if t_result.missed :
 			print("missed")
-			continue
-			
+			return
+		
+		action.actor.use_sp(action.move.sp_cost)
+		
 		if t_result.damage < 0:
 			t_result.target.damage(t_result.damage)
 		else:
 			t_result.target.heal(t_result.damage)
-		
+
 		if t_result.effects.is_empty()==false:
 			for effect in t_result.effects:
-				effect_manager.inflict_effect(t_result.target,effect,t_result,action)
+				effect_manager.inflict_effect(t_result.target,effect.duplicate(),t_result,action)
+		
+		

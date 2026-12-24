@@ -42,3 +42,10 @@ func hurt_tween(node:Node2D):
 	var old_modulate = node.modulate
 	tween.tween_property(node,"modulate",Color.RED,0.1)
 	tween.tween_property(node,"modulate",old_modulate,0.1)
+
+func play_death_animation(node:Node2D):
+	var tween = get_tree().create_tween()
+	var old_modulate = node.modulate
+	tween.tween_property(node,"modulate",Color.RED,0.1)
+	tween.tween_property(node,"modulate",Color.TRANSPARENT,0.5)
+	

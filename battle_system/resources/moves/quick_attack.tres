@@ -1,11 +1,13 @@
 [gd_resource type="Resource" script_class="AttackMove" format=3 uid="uid://bhgvbrn7aq1r0"]
 
-[ext_resource type="Script" uid="uid://rwj7eptb1gti" path="res://battle_system/effects/effect.gd" id="1_wblmr"]
+[ext_resource type="Script" uid="uid://cmlqxm0j3ega1" path="res://battle_system/moves/move_effect.gd" id="1_wblmr"]
 [ext_resource type="Script" uid="uid://b1s8fqrskf0eq" path="res://battle_system/moves/attack_move.gd" id="2_erdcs"]
 
 [resource]
 script = ExtResource("2_erdcs")
+power = 20
 title = "quick_attack"
+sp_cost = 10
 delay_mult = 0.5
 accuracy = 1.0
 type = 5

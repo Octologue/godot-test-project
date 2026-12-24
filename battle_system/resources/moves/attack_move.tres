@@ -1,11 +1,13 @@
 [gd_resource type="Resource" script_class="AttackMove" format=3 uid="uid://d2ptm5tqrun47"]
 
-[ext_resource type="Script" uid="uid://rwj7eptb1gti" path="res://battle_system/effects/effect.gd" id="1_4qcmo"]
+[ext_resource type="Script" uid="uid://cmlqxm0j3ega1" path="res://battle_system/moves/move_effect.gd" id="1_4qcmo"]
 [ext_resource type="Script" uid="uid://b1s8fqrskf0eq" path="res://battle_system/moves/attack_move.gd" id="2_a3h6t"]
 
 [resource]
 script = ExtResource("2_a3h6t")
-title = "attack move"
+power = 40
+title = "wide attack"
+sp_cost = 5
 delay_mult = 1.0
 accuracy = 1.0
 move_range = 3

@@ -6,6 +6,8 @@
 [ext_resource type="Resource" uid="uid://caqaqw44ip02w" path="res://battle_system/resources/monsters/test_monster.tres" id="2_lvj6b"]
 [ext_resource type="Resource" uid="uid://bhgvbrn7aq1r0" path="res://battle_system/resources/moves/quick_attack.tres" id="4_ifk8q"]
 [ext_resource type="Resource" uid="uid://cu2kr2mgoqr2l" path="res://battle_system/resources/moves/poisonator.tres" id="5_4wnst"]
+[ext_resource type="Resource" uid="uid://cqjxjdlvdain1" path="res://battle_system/resources/moves/instadeathatkills.tres" id="6_vjk0n"]
+[ext_resource type="Resource" uid="uid://bk3ls7wsjff63" path="res://battle_system/resources/moves/slow_attack.tres" id="7_t0xsq"]
 
 [resource]
 script = ExtResource("2_8g2m8")
@@ -20,6 +22,6 @@ monster = ExtResource("2_lvj6b")
 title = "Ruth"
 sprite = ExtResource("1_lvj6b")
 icon = ExtResource("1_lvj6b")
-moveset = Array[ExtResource("1_tcejv")]([ExtResource("4_ifk8q"), ExtResource("5_4wnst")])
+moveset = Array[ExtResource("1_tcejv")]([ExtResource("4_ifk8q"), ExtResource("5_4wnst"), ExtResource("6_vjk0n"), ExtResource("7_t0xsq")])
 attack_type = 3
 metadata/_custom_type_script = "uid://cyyd3lbkbsxlu"

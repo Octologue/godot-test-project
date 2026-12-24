@@ -17,6 +17,7 @@ func play_action_sequence(action:BattleActionResult):
 	# if attack:hurt anim + damage indicator + effect effect
 	for target in target_nodes:
 		visuals.play_hurt_anim(target)
+	ui.update_all_status()
 	# if status : effect effect
 	
 	# if heal : heal anim + heal indicator
@@ -40,3 +41,13 @@ func get_targets_nodes(action:BattleActionResult):
 			if sprite.character == target.target:
 				target_nodes.append(sprite)
 	return target_nodes
+
+func get_chara_node(chara):
+	for node in allies.get_children()+enemies.get_children():
+		if node.character == chara:
+			return node
+
+func play_death_sequence(chara):
+	var chara_node = get_chara_node(chara)
+	visuals.play_death_animation(chara_node)
+	ui.make_character_death_status(chara)

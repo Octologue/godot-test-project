@@ -44,5 +44,5 @@ func toggle_pause():
 	if in_battle == false:
 		var is_paused = get_tree().paused
 		get_tree().paused = !is_paused
-		$CanvasLayer/PauseMenu.visible = !is_paused
-		$CanvasLayer/PauseMenu.open_menu($CanvasLayer/PauseMenu/Menu)
+		$UI/PauseMenu.visible = !is_paused
+		$UI/PauseMenu.open_menu($UI/PauseMenu/Menu)

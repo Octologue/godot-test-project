@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://fe7tcdlywuku"]
+
+[ext_resource type="Script" uid="uid://8g3x6qdqodmi" path="res://battle_system/UI/stat_bar.gd" id="1_83pc6"]
+
+[node name="StatBar" type="Control" unique_id=277822716]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 81.0
+offset_bottom = 11.0
+script = ExtResource("1_83pc6")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1547474465]
+custom_minimum_size = Vector2(80, 10)
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 10.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="." unique_id=234243919]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 68.0
+offset_bottom = 22.0
+theme_override_font_sizes/font_size = 8
+text = "HP 10000/10000"

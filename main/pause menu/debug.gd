@@ -51,6 +51,8 @@ func init_monster_selection():
 			monster_list.append(new_mon)
 		for m in monster_list:
 			child.find_child("Mon").add_item(m.title)
+		
+		
 		resources_lists[child.find_child("Mon")] = monster_list.duplicate()
 		monster_list.clear()
 	
@@ -86,6 +88,8 @@ func create_new_battle_data():
 	Vector2(400, 225)]
 	
 	for child in $EnemiesContainer.get_children():
+		if child.find_child("Mon").selected == 0:
+			continue
 		var new_enemy = EnemyData.new()
 		new_enemy.enemy = resources_lists[child.find_child("Mon")][child.find_child("Mon").selected]
 		new_enemy.lvl = int(child.find_child("Lvl").text)

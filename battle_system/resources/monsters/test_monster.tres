@@ -2,10 +2,14 @@
 
 [ext_resource type="Script" uid="uid://d0ix8g5lpbw1s" path="res://battle_system/moves/move.gd" id="1_0uqde"]
 [ext_resource type="Script" uid="uid://d1k62pjwj8xmp" path="res://battle_system/characters/monster.gd" id="2_2prnu"]
+[ext_resource type="Resource" uid="uid://cu2kr2mgoqr2l" path="res://battle_system/resources/moves/poisonator.tres" id="2_sdk3v"]
+[ext_resource type="Resource" uid="uid://bk3ls7wsjff63" path="res://battle_system/resources/moves/slow_attack.tres" id="3_0bio3"]
+[ext_resource type="Resource" uid="uid://cqjxjdlvdain1" path="res://battle_system/resources/moves/instadeathatkills.tres" id="4_1xcnr"]
+[ext_resource type="Resource" uid="uid://bhgvbrn7aq1r0" path="res://battle_system/resources/moves/quick_attack.tres" id="5_ah5dp"]
 
 [resource]
 script = ExtResource("2_2prnu")
-base_HP = 1000
+base_HP = 6969
 base_SP = 1000
 base_MATK = 20
 base_RATK = 20
@@ -13,6 +17,7 @@ base_MDEF = 1000
 base_RDEF = 1000
 base_AGI = 60
 title = "test mon"
+moveset = Array[ExtResource("1_0uqde")]([ExtResource("2_sdk3v"), ExtResource("3_0bio3"), ExtResource("4_1xcnr"), ExtResource("5_ah5dp")])
 resistances = Array[int]([0])
 weaknesses = Array[int]([5])
 metadata/_custom_type_script = "uid://d1k62pjwj8xmp"

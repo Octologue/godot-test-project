@@ -11,7 +11,7 @@ class_name Move
 
 @export var type : Type
 
-@export var effects : Array[Effect]
+@export var effects : Array[MoveEffect]
 
 @export var move_range : MoveRange
 enum MoveRange {SELF, ENEMY, ALLY, ENEMIES, ALLIES,ALL}

@@ -1,15 +1,22 @@
 [gd_resource type="Resource" script_class="StatusMove" format=3 uid="uid://cu2kr2mgoqr2l"]
 
 [ext_resource type="Script" uid="uid://dtwbweyg2l11k" path="res://battle_system/moves/status_move.gd" id="1_gn1py"]
-[ext_resource type="Script" uid="uid://rwj7eptb1gti" path="res://battle_system/effects/effect.gd" id="1_t6q14"]
+[ext_resource type="Script" uid="uid://cmlqxm0j3ega1" path="res://battle_system/moves/move_effect.gd" id="1_k7dfk"]
 [ext_resource type="Resource" uid="uid://dd24t3ouvsesy" path="res://battle_system/resources/effects/weak_poison.tres" id="2_k7dfk"]
+
+[sub_resource type="Resource" id="Resource_2areh"]
+script = ExtResource("1_k7dfk")
+effect = ExtResource("2_k7dfk")
+proc = 1.0
+metadata/_custom_type_script = "uid://cmlqxm0j3ega1"
 
 [resource]
 script = ExtResource("1_gn1py")
 title = "poisonator"
+sp_cost = 10
 delay_mult = 1.0
 accuracy = 1.0
 type = 8
-effects = Array[ExtResource("1_t6q14")]([ExtResource("2_k7dfk")])
+effects = Array[ExtResource("1_k7dfk")]([SubResource("Resource_2areh")])
 move_range = 1
 metadata/_custom_type_script = "uid://dtwbweyg2l11k"

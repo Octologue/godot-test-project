@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://d0ruymr643x0x"]
+
+[ext_resource type="PackedScene" uid="uid://fe7tcdlywuku" path="res://battle_system/UI/stat_bar.tscn" id="1_7lrjm"]
+[ext_resource type="Script" uid="uid://ca67ainfmg0oc" path="res://battle_system/UI/character_status.gd" id="1_afhpd"]
+
+[node name="CharacterStatus" type="Control" unique_id=390658786 node_paths=PackedStringArray("HPbar", "SPbar", "title", "effects")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 59.0
+offset_bottom = 73.0
+script = ExtResource("1_afhpd")
+HPbar = NodePath("HPbar")
+SPbar = NodePath("SPbar")
+title = NodePath("Title")
+effects = NodePath("EffectContainer")
+
+[node name="HPbar" parent="." unique_id=277822716 instance=ExtResource("1_7lrjm")]
+layout_mode = 0
+offset_top = 12.0
+offset_bottom = 23.0
+
+[node name="SPbar" parent="." unique_id=147173965 instance=ExtResource("1_7lrjm")]
+layout_mode = 0
+offset_top = 24.0
+offset_bottom = 35.0
+
+[node name="Title" type="Label" parent="." unique_id=973133885]
+layout_mode = 0
+offset_left = 2.0
+offset_right = 60.0
+offset_bottom = 12.0
+theme_override_font_sizes/font_size = 8
+text = "title"
+
+[node name="EffectContainer" type="VBoxContainer" parent="." unique_id=1363395031]
+layout_mode = 0
+offset_top = 36.0
+offset_right = 48.0
+offset_bottom = 66.0
+theme_override_constants/separation = -3

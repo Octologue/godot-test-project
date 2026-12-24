@@ -21,9 +21,8 @@ func tick_effects(actor):
 			trigger_effect(actor,effect)
 		if effect.count <= 0:
 			actor.remove_effect(effect)
-		print("EFFECT",effect.title, "TICK")
+
 
 func trigger_effect(actor:Character,effect:Effect):
 	if effect is PoisonEffect:
 		actor.damage(effect.amount)
-		print("POISON TRIGGER")

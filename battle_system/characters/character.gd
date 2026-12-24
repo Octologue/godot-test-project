@@ -54,7 +54,10 @@ func damage(amount):
 		die()
 
 func heal(amount):
-	hp += amount
+	hp -= amount
+
+func use_sp(amount):
+	sp -= amount
 
 func die():
 	if not alive:

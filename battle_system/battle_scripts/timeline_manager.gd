@@ -60,3 +60,6 @@ func print_timeline():
 	print("TIMELINE : ")
 	for i in battle_timeline:
 		print (i["character"].title," : ",i["time"])
+
+func filter_out_character(chara):
+	battle_timeline = battle_timeline.filter(func(item):return item["character"] != chara)

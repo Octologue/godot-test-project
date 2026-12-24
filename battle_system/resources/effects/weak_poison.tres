@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_i8m8m")
 amount = 10
-count = 5
+count = 6
 frequency = 3
 title = "weak_poison"
 metadata/_custom_type_script = "uid://c1t8bt307yc8e"

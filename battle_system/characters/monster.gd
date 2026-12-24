@@ -14,6 +14,14 @@ var wild_multiplier := 1.5
 
 func initialize():
 	temporary_lvl_init()
+	if wild:
+		HP *= wild_multiplier
+		SP *= wild_multiplier
+		MATK *= wild_multiplier
+		RATK *= wild_multiplier
+		MDEF *= wild_multiplier
+		RDEF *= wild_multiplier
+		AGI *= wild_multiplier
 	hp = HP
 	sp = SP
 	matk = MATK
@@ -21,15 +29,6 @@ func initialize():
 	mdef = MDEF
 	rdef = RDEF
 	agi = AGI
-	if !wild:
-		return
-	HP *= wild_multiplier
-	SP *= wild_multiplier
-	MATK *= wild_multiplier
-	RATK *= wild_multiplier
-	MDEF *= wild_multiplier
-	RDEF *= wild_multiplier
-	AGI *= wild_multiplier
 	
 func temporary_lvl_init():
 	HP = base_HP 

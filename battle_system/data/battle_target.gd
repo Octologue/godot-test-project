@@ -8,5 +8,4 @@ var kill : bool = false
 var weakness : Weakness
 enum Weakness {NEUTRAL,WEAK,RESIST}
 var crit : bool = false
-var stab : bool = false
-var effects : Array[Effect] #if effects.size > 0 then move did proc
+var effects : Array[Effect] 

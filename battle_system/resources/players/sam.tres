@@ -9,6 +9,7 @@
 [ext_resource type="Resource" uid="uid://bk3ls7wsjff63" path="res://battle_system/resources/moves/slow_attack.tres" id="5_tkc5y"]
 [ext_resource type="Resource" uid="uid://bhgvbrn7aq1r0" path="res://battle_system/resources/moves/quick_attack.tres" id="6_ld12q"]
 [ext_resource type="Resource" uid="uid://cu2kr2mgoqr2l" path="res://battle_system/resources/moves/poisonator.tres" id="7_8poei"]
+[ext_resource type="Resource" uid="uid://cqjxjdlvdain1" path="res://battle_system/resources/moves/instadeathatkills.tres" id="8_c18kl"]
 
 [resource]
 script = ExtResource("2_hy841")
@@ -23,5 +24,5 @@ monster = ExtResource("2_cwhw8")
 title = "Sam"
 sprite = ExtResource("3_ld7gw")
 icon = ExtResource("1_cwhw8")
-moveset = Array[ExtResource("1_txy14")]([ExtResource("4_wu6jb"), ExtResource("5_tkc5y"), ExtResource("6_ld12q"), ExtResource("7_8poei")])
+moveset = Array[ExtResource("1_txy14")]([ExtResource("4_wu6jb"), ExtResource("5_tkc5y"), ExtResource("6_ld12q"), ExtResource("7_8poei"), ExtResource("8_c18kl")])
 metadata/_custom_type_script = "uid://cyyd3lbkbsxlu"
